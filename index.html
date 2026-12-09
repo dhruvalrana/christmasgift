@@ -23,12 +23,12 @@ canvas:active{cursor:grabbing}canvas:focus-visible{outline:2px solid var(--accen
 .hud b{color:var(--accent);font-weight:600}
 .banner{flex:none;position:static;padding:.5em 0 .6em;background:var(--win);border-top:1px solid var(--line);display:flex;justify-content:center;gap:.12em;font:700 clamp(9px,2.4vw,26px) ui-monospace,Menlo,Consolas,monospace;font-size:clamp(9px,3cqw,26px);pointer-events:none}
 .banner span{color:var(--off);transition:color .5s,text-shadow .5s}.banner span.on{color:var(--c);text-shadow:0 0 .7em var(--c),0 0 .2em var(--c)}
-@media(max-width:560px){.url{display:none}.bar{height:32px;grid-template-columns:auto 1fr;gap:10px}.ttl{text-align:right;font-size:clamp(9px,2.6vw,12px)}.dots i{width:10px;height:10px}#content{padding:8px}}
+@media(max-width:560px){.url{display:none}.bar{height:32px;grid-template-columns:auto 1fr;gap:10px}.ttl{text-align:right;font-size:clamp(9px,2.6vw,12px)}.dots i{width:10px;height:10px}}
 @media(max-width:380px){#ro{display:none}}
 html,body{overscroll-behavior:none}body{overflow:hidden;-webkit-tap-highlight-color:transparent}
-/* phones in portrait: the window fills the screen instead of staying 5:4 */
-@media(max-width:900px),(max-height:520px){#content{padding:max(0px,env(safe-area-inset-top)) 0 max(0px,env(safe-area-inset-bottom))}
-.win{aspect-ratio:auto;width:100%;height:100%;border-radius:0}.banner{font-size:clamp(9px,4.4vw,26px);font-size:clamp(9px,4.6cqw,26px)}}
+/* phones in portrait/landscape: the window fills #gift-host cleanly */
+@media(max-width:900px),(max-height:520px){#content{padding:0}
+.win{aspect-ratio:auto;width:100%;height:100%;border-radius:0}.banner{font-size:clamp(10px,4.2vw,24px);font-size:clamp(10px,4.2cqw,24px);overflow:hidden}}
 /* phones in landscape: use the short height */
 @media(max-height:480px){.bar{height:28px}}
 
@@ -65,12 +65,13 @@ footer{bottom:0;height:var(--fh);padding-bottom:env(safe-area-inset-bottom,0px);
 #gift-host:not([data-phase=closed])~#intro{opacity:0;visibility:hidden}
 #intro h1{margin:0 0 6px;font:700 clamp(22px,4.5vw,40px) Georgia,serif;color:#fff;text-shadow:0 0 24px rgba(255,211,107,.35)}
 #intro p{margin:0 0 12px;color:#9aa1b0;font:14px system-ui,sans-serif}
-.fields{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto}
-#intro input{background:#10131b;border:1px solid #2c303a;border-radius:8px;padding:8px 12px;color:#fff;font:14px system-ui,sans-serif;width:150px}
+.fields{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center;pointer-events:auto;max-width:100%}
+#intro input{background:#10131b;border:1px solid #2c303a;border-radius:8px;padding:8px 12px;color:#fff;font:14px system-ui,sans-serif;width:min(150px,42vw)}
 #intro input:focus{outline:2px solid #ffd36b;border-color:transparent}
 @media(min-width:901px) and (min-height:521px){.win{width:min(96vw,calc((100dvh - var(--hh) - var(--fh) - 32px)*1.25))}}
-@media(max-width:620px){.hide-sm{display:none}.brand{font-size:14px}}
-@media(max-height:640px){#intro p{display:none}}
+@media(max-width:620px){.hide-sm{display:none}.brand{font-size:clamp(12px,3.6vw,15px)}header{padding:0 10px;gap:8px}.tools{gap:5px}.tools button{padding:5px 8px;font-size:12px}#intro{top:calc(var(--hh) + 1.2vh)}#intro h1{font-size:clamp(18px,5.2vw,28px)}}
+@media(max-height:640px){#intro p{display:none}#intro{top:calc(var(--hh) + 1vh)}#hint{bottom:calc(var(--fh) + 2vh)}}
+@media(max-height:500px){#intro h1{font-size:16px;margin-bottom:4px}#intro input{padding:5px 8px;font-size:12px}#hint{font-size:12px;bottom:calc(var(--fh) + 1vh)}}
 </style></head><body>
 <div id="sky"></div>
 <div id="gift-host"><div id="content"><div class="win"><div class="bar"><div class="dots"><i></i><i></i><i></i></div>
@@ -4057,7 +4058,7 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const mobile=/Mobi|Android/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
 const cv=document.getElementById('cv'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false});
 // faint starfield (CSS gradients)
-{let r=Math.random,s=[];for(let i=0;i<90;i++)s.push(`radial-gradient(circle at ${r()*100}% ${r()*100}%,rgba(255,255,255,${.25+r()*.5}) 0,transparent ${.8+r()*1.2}px)`);
+{let r=Math.random,s=[];for(let i=0;i<35;i++)s.push(`radial-gradient(circle at ${r()*100}% ${r()*100}%,rgba(255,255,255,${.25+r()*.5}) 0,transparent ${.8+r()*1.2}px)`);
 document.getElementById('stars').style.background=s.join(',')}
 if(!gl){document.getElementById('st').append('WebGL is not available.')}
 // seeded random for a stable scene
@@ -4108,7 +4109,7 @@ const rag=(k,th)=>1+.18*Math.sin(9*th+k*1.7)+.08*Math.sin(23*th+k);
 function surf(k,u,th){const r=u*Rk(k)*rag(k,th);let y=yb(k)+1.6*(1-u)-.9*u*u-.5*Math.max(0,Math.sin(9*th+1.7*k))*u*u*u;return[r*Math.cos(th),y,r*Math.sin(th)]}
 const tierW=[...Array(TK)].map((_,k)=>Rk(k)**2),tierS=tierW.reduce((a,b)=>a+b);
 const pickTier=()=>{let x=rnd()*tierS;for(let k=0;k<TK;k++){if((x-=tierW[k])<0)return k}return TK-1};
-const NLEAF=mobile?42000:100000,LS=mobile?.26:.19,GRN=[.09,.42,.16];
+const NLEAF=mobile?20000:45000,LS=mobile?.32:.24,GRN=[.09,.42,.16];
 const leaf=new Buf(),prop=new Buf(),glow=new Buf(),ban=new Buf();
 for(let i=0;i<NLEAF;i++){const k=pickTier(),u=Math.sqrt(rnd())*.985+.015,th=rnd()*TAU,d=rnd()*TH*(.5+.5*u);let[x,y,z]=surf(k,u,th);y-=d;
  const top=1-d/TH,rim=Math.max(0,(u-.75)/.25),tf=.55+.45*k/7;
@@ -4186,7 +4187,7 @@ for(let L=0;L<4;L++)for(let i=0;i<70;i++){const a=rnd()*TAU,r=MR*(1.2+L*.9)*Math
  G.add(13.6,1.25,0,[1,.1,.1],'O',1,0,0);G.add(13.6,1.25,0,[.9,.05,.05],' ',3.2,0,0);G.add(0,.5,0,[.3,.22,.05],' ',9,0,0);G.add(8,.5,0,[.25,.18,.04],' ',8,0,0);
  for(let i=0;i<260;i++){const x=-R(2,30),f=Math.pow(1+x/30,1.5);G.add(x,R(-1,1)*(.6-x*.04),0,sc(pick([gd,[1,1,1]]),f),pick('*.'),.5*f+.15,0,0)}}
 // snow: shader-animated flakes
-const snow=new Buf();for(let i=0;i<(mobile?1500:2800);i++)snow.add(rnd(),rnd(),rnd(),[.9,.93,1],'*',R(.08,.18),0,0);
+const snow=new Buf();for(let i=0;i<(mobile?800:1500);i++)snow.add(rnd(),rnd(),rnd(),[.9,.93,1],'*',R(.08,.18),0,0);
 let G={};if(gl){for(const[n,b]of Object.entries({leaf,prop,glow,ban,moonS,moonH,slS,slG,snow}))G[n]=b.make();}
 // cumulative histogram of reveal times -> "letters" readout
 const hist=new Float32Array(260);for(const b of[leaf,prop,glow,ban])for(let i=8;i<b.a.length;i+=10)hist[Math.min(259,Math.max(0,(b.a[i]*4)|0))]++;
@@ -4195,7 +4196,7 @@ for(let i=1;i<260;i++)hist[i]+=hist[i-1];
 const banEl=[...'MERRY CHRISTMAS 2026'].map((ch,i)=>{const s=document.createElement('span');s.textContent=ch==' '?'\u00a0':ch;s.style.setProperty('--c','var(--l'+(i%4)+')');document.getElementById('ban').append(s);return s});
 // ---------- backdrop (2D canvas behind the WebGL tree): the moon and Santa's sleigh ----------
 const drawBack=(()=>{
- const bk=document.getElementById('bk'),b=bk.getContext('2d'),gc=new Map(),q=Math.random;let W=1,H=1,dpr=1,cw=0,chh=0,moon=null,mr=20,pc=0;
+ const bk=document.getElementById('bk'),b=bk.getContext('2d'),gc=new Map(),q=Math.random;let W=1,H=1,dpr=1,cw=0,chh=0,moon=null,moonHalo=null,mr=20,pc=0;
  // glyph sprite cache (pre-rendered characters, optional soft glow)
  const glyph=(ch,c,glow)=>{const k=ch+c+glow;let s=gc.get(k);if(s)return s;s=document.createElement('canvas');s.width=s.height=32;const g=s.getContext('2d');
   if(glow){const r=g.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,`rgba(${c},.55)`);r.addColorStop(1,`rgba(${c},0)`);g.fillStyle=r;g.fillRect(0,0,32,32)}
@@ -4213,13 +4214,17 @@ const drawBack=(()=>{
    g.globalAlpha=clamp(.8-(x+y)*.15-dk*.45,.25,1)*.8;g.drawImage(dk>.35?M2:q()<.5?M0:M1,c+x*mr-d/2,c+y*mr-d/2,d,d)}
   g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-atop';   // terminator shading
   const tg=g.createLinearGradient(c-mr*.6,c-mr*.6,c+mr,c+mr);tg.addColorStop(0,'rgba(8,12,36,0)');tg.addColorStop(.6,'rgba(8,12,36,.1)');tg.addColorStop(1,'rgba(8,12,36,.5)');g.fillStyle=tg;g.fillRect(0,0,sz,sz);
-  moon={o,sz}}
- function moonDraw(clk){const g=reduce?.5:.5+.5*Math.sin(clk*TAU/20),mx=W-mr*2.3,my=mr*2.4;   // halo pulses with a ~20 s period
-  b.globalCompositeOperation='lighter';
-  for(const[rr,al,col]of[[7.5,.07,'150,180,255'],[4.2,.11,'190,210,255'],[2.1,.17,'235,240,255']]){const R2=mr*rr*(1+.12*g),hg=b.createRadialGradient(mx,my,mr*.8,mx,my,R2);hg.addColorStop(0,`rgba(${col},${al+.07*g})`);hg.addColorStop(1,`rgba(${col},0)`);b.fillStyle=hg;b.fillRect(mx-R2,my-R2,R2*2,R2*2)}
-  b.strokeStyle=`rgba(200,220,255,${.05+.05*g})`;b.lineWidth=1;b.beginPath();b.arc(mx,my,mr*(1.9+.15*g),0,TAU);b.stroke();   // faint corona ring
-  b.globalCompositeOperation='source-over';b.drawImage(moon.o,mx-moon.sz/2,my-moon.sz/2,moon.sz,moon.sz);
-  b.globalCompositeOperation='lighter';const bl=b.createRadialGradient(mx,my,0,mx,my,mr*1.25);bl.addColorStop(0,`rgba(255,250,235,${.08+.08*g})`);bl.addColorStop(1,'rgba(255,250,235,0)');b.fillStyle=bl;b.beginPath();b.arc(mx,my,mr*1.25,0,TAU);b.fill();b.globalCompositeOperation='source-over'}
+  moon={o,sz};
+  const hsz=Math.ceil(mr*15+4),hc=hsz/2,ho=document.createElement('canvas');ho.width=ho.height=hsz;const hg2=ho.getContext('2d');
+  hg2.globalCompositeOperation='lighter';
+  for(const[rr,al,col]of[[7.5,.10,'150,180,255'],[4.2,.14,'190,210,255'],[2.1,.20,'235,240,255']]){const R2=mr*rr,gr=hg2.createRadialGradient(hc,hc,mr*.8,hc,hc,R2);gr.addColorStop(0,`rgba(${col},${al})`);gr.addColorStop(1,`rgba(${col},0)`);hg2.fillStyle=gr;hg2.fillRect(0,0,hsz,hsz)}
+  const bl=hg2.createRadialGradient(hc,hc,0,hc,hc,mr*1.25);bl.addColorStop(0,'rgba(255,250,235,.12)');bl.addColorStop(1,'rgba(255,250,235,0)');hg2.fillStyle=bl;hg2.beginPath();hg2.arc(hc,hc,mr*1.25,0,TAU);hg2.fill();
+  moonHalo={o:ho,sz:hsz}}
+ function moonDraw(clk){const g=reduce?.5:.5+.5*Math.sin(clk*TAU/20),mx=W-mr*2.3,my=mr*2.4;
+  b.globalCompositeOperation='lighter';b.globalAlpha=.7+.3*g;
+  b.drawImage(moonHalo.o,mx-moonHalo.sz/2,my-moonHalo.sz/2,moonHalo.sz,moonHalo.sz);
+  b.strokeStyle=`rgba(200,220,255,${.05+.05*g})`;b.lineWidth=1;b.beginPath();b.arc(mx,my,mr*(1.9+.15*g),0,TAU);b.stroke();
+  b.globalAlpha=1;b.globalCompositeOperation='source-over';b.drawImage(moon.o,mx-moon.sz/2,my-moon.sz/2,moon.sz,moon.sz)}
  // --- sleigh: Santa, gift sack, two reindeer and harness, all made of characters (local units, y down) ---
  const sleigh=[],trail=[],NOSE=[3.15,-.38],TS=glyph('*',[255,226,140],1);
  const RED=[[205,38,48],[170,26,38]],GLD=[[246,200,84],[255,226,132]],WHT=[[246,246,252]],BRN=[[138,90,52],[112,72,40]],SKIN=[[246,214,190]],TAN=[[210,178,120]],SOL='#%@';
@@ -4242,13 +4247,18 @@ const drawBack=(()=>{
   ln(x+.6,-.54,x+.5,-.95,18,TAN,'|/');ln(x+.55,-.8,x+.35,-.92,10,TAN,'/');ln(x+.58,-.7,x+.75,-.88,10,TAN,'\\');
   ln(x+.3,.05,x+.62,.46,14,BRN,'|');ln(x+.18,.07,x+.4,.5,14,BRN,'|');ln(x-.3,.05,x-.58,.46,14,BRN,'|');ln(x-.2,.07,x-.36,.5,14,BRN,'|');fillE(x-.5,-.2,.08,.07,10,TAN,SOL)};
  deer(.85);deer(2.35);ln(-.45,-.1,.4,-.12,30,GLD,'-');ln(1.3,-.12,1.9,-.12,24,GLD,'-');
+ // pre-render sleigh sprite onto offscreen canvas for fast single-drawImage per frame
+ const SS=34,SLW=Math.ceil(SS*9),SLH=Math.ceil(SS*9),slCv=document.createElement('canvas');slCv.width=SLW;slCv.height=SLH;
+ {const sg=slCv.getContext('2d'),cx=SLW/2,cy=SLH/2,d=SS*.3;
+  sg.translate(cx,cy);sg.globalCompositeOperation='lighter';
+  const gh=sg.createRadialGradient(SS*.2,0,0,SS*.2,0,SS*4.2);gh.addColorStop(0,'rgba(255,214,120,.21)');gh.addColorStop(1,'rgba(255,214,120,0)');sg.fillStyle=gh;sg.fillRect(-SS*4.2,-SS*4.2,SS*8.4,SS*8.4);
+  const ng=sg.createRadialGradient(NOSE[0]*SS,NOSE[1]*SS,0,NOSE[0]*SS,NOSE[1]*SS,SS*.8);ng.addColorStop(0,'rgba(255,70,70,.75)');ng.addColorStop(1,'rgba(255,70,70,0)');sg.fillStyle=ng;sg.fillRect(NOSE[0]*SS-SS,NOSE[1]*SS-SS,SS*2,SS*2);
+  sg.globalCompositeOperation='source-over';for(const p of sleigh){sg.globalAlpha=p.a;sg.drawImage(p.s,p.x*SS-d/2,p.y*SS-d/2,d,d)}}
  function sleighDraw(clk,dt){const ct=(clk+8)%70,S=clamp(Math.min(W,H*1.1)*.036,9,34);
-  if(ct<42){const pg=ct/42,sx=-S*3.6+(W+S*7.4)*pg,sy=H*.2-Math.sin(pg*PI)*H*.05+Math.sin(ct*.6)*S*.3,sh=.5+.5*Math.sin(ct*2);   // crosses left to right in ~42 s, repeats every 70 s
-   b.save();b.translate(sx,sy);b.rotate(-.05+.035*Math.sin(ct*.9));
-   b.globalCompositeOperation='lighter';const gh=b.createRadialGradient(S*.2,0,0,S*.2,0,S*4.2);gh.addColorStop(0,`rgba(255,214,120,${.16+.1*sh})`);gh.addColorStop(1,'rgba(255,214,120,0)');b.fillStyle=gh;b.fillRect(-S*4.2,-S*4.2,S*8.4,S*8.4);
-   const ng=b.createRadialGradient(NOSE[0]*S,NOSE[1]*S,0,NOSE[0]*S,NOSE[1]*S,S*.8);ng.addColorStop(0,`rgba(255,70,70,${.5+.4*sh})`);ng.addColorStop(1,'rgba(255,70,70,0)');b.fillStyle=ng;b.fillRect(NOSE[0]*S-S,NOSE[1]*S-S,S*2,S*2);
-   b.globalCompositeOperation='source-over';const d=S*.3;for(const p of sleigh){b.globalAlpha=p.a;b.drawImage(p.s,p.x*S-d/2,p.y*S-d/2,d,d)}b.restore();
-   for(let k=0;k<2;k++)trail.push({x:sx-S*2.7+(q()-.5)*S*.5,y:sy+S*(.1+q()*.6),vx:-S*(.2+q()*.5),vy:S*(.2+q()*.5),l:1})}
+  if(ct<42){const pg=ct/42,sx=-S*3.6+(W+S*7.4)*pg,sy=H*.2-Math.sin(pg*PI)*H*.05+Math.sin(ct*.6)*S*.3;
+   const sc=S/SS;b.save();b.translate(sx,sy);b.rotate(-.05+.035*Math.sin(ct*.9));
+   b.drawImage(slCv,-SLW*sc/2,-SLH*sc/2,SLW*sc,SLH*sc);b.restore();
+   if(trail.length<80)trail.push({x:sx-S*2.7+(q()-.5)*S*.5,y:sy+S*(.1+q()*.6),vx:-S*(.2+q()*.5),vy:S*(.2+q()*.5),l:1})}
   for(let k=trail.length-1;k>=0;k--){const f=trail[k];f.l-=dt*.4;if(f.l<=0){trail.splice(k,1);continue}f.x+=f.vx*dt;f.y+=f.vy*dt;b.globalAlpha=f.l*.9;const s2=S*.5*(.4+f.l*.6);b.drawImage(TS,f.x-s2/2,f.y-s2/2,s2,s2)}
   b.globalAlpha=1}
  return clk=>{const d=1,w=bk.clientWidth,h=bk.clientHeight;
@@ -4271,7 +4281,7 @@ addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;const k=e.key
  else if(k=='0')Object.assign(cam,HOME,{vy:0});else if(k=='r'||k=='R'){if(!active)return;replay()}else return;e.preventDefault()});
 // ---------- render ----------
 const dpr=Math.min(devicePixelRatio||1,1.5);let W=1,H=1;
-function resize(){W=cv.width=Math.max(1,cv.clientWidth*Math.min(devicePixelRatio||1,1.25)|0);H=cv.height=Math.max(1,cv.clientHeight*Math.min(devicePixelRatio||1,1.25)|0);gl&&gl.viewport(0,0,W,H)}
+function resize(){const dr=Math.min(devicePixelRatio||1,mobile?1:1.25);W=cv.width=Math.max(1,cv.clientWidth*dr|0);H=cv.height=Math.max(1,cv.clientHeight*dr|0);gl&&gl.viewport(0,0,W,H)}
 addEventListener('resize',resize);
 new ResizeObserver(resize).observe(cv);resize();
 function draw(g,o){gl.bindBuffer(gl.ARRAY_BUFFER,g.b);const st=40;
@@ -4280,12 +4290,14 @@ function draw(g,o){gl.bindBuffer(gl.ARRAY_BUFFER,g.b);const st=40;
  gl.uniform1f(U.uMode,o.mode);gl.uniform1f(U.uGlow,o.glow?1:0);gl.uniform1f(U.uScale,o.scale||1);gl.uniform2f(U.uOff,...(o.off||[0,0]));gl.uniform1f(U.uPulse,o.pulse||1);
  gl.depthMask(!o.glow);o.glow?gl.enable(gl.BLEND):gl.disable(gl.BLEND);gl.drawArrays(gl.POINTS,0,o.n??g.n)}
 const STG=[[0,'Carpet & trunk'],[2,'Growing the tree'],[22,'Garlands'],[28.5,'Baubles'],[33.5,'Lights'],[37.5,'Star'],[40,'Gifts'],[54,'Snowman'],[61,'Merry Christmas'],[68,'Complete']];
-let last=performance.now(),ema=.016,fr=0,frac=1,tick=0;const $=id=>document.getElementById(id);
-function frame(now){try{if(!active)return;
+let last=performance.now(),ema=.016,fr=0,frac=1,tick=0,rafId=0;const $=id=>document.getElementById(id);
+function scheduleFrame(){if(!rafId&&active)rafId=requestAnimationFrame(frame)}
+function frame(now){rafId=0;try{if(!active)return;
+ if(document.hidden){last=now;return}
  const dt=Math.min(.1,(now-last)/1000);last=now;ema=ema*.95+dt*.05;fr++;
  const T=reduce?70:(now-tStart)/1000*SPEED;
  if(!drag){cam.yaw+=cam.vy;cam.vy*=Math.pow(.94,dt*60);if(!reduce)cam.yaw+=TAU/90*dt}
- if(fr%30==0&&T>2&&ema>.022&&frac>.3)frac*=.88; // adaptive quality: thin leaves
+ if(fr%20==0&&T>2&&ema>.022&&frac>.25)frac*=.85; // adaptive quality: thin leaves
  drawBack(now/1000);if(gl&&G.leaf){const asp=W/H,clk=now/1000;
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.blendFunc(gl.ONE,gl.ONE);
   [loc.aP,loc.aC,loc.aG,loc.aS,loc.aT].forEach(a=>gl.enableVertexAttribArray(a));
@@ -4302,19 +4314,18 @@ function frame(now){try{if(!active)return;
   $('clk').textContent=String(m/60|0).padStart(2,'0')+':'+String(m%60|0).padStart(2,'0');$('stg').textContent=s;
   const rot=(cam.yaw*180/PI%360+360)%360|0,li=Math.floor(clamp((T-33.5)/3.5,0,1)*500);
   $('ro').textContent=`rot ${rot}° · lights ${li} · letters ${(hist[Math.min(259,T*4|0)]|0).toLocaleString('en')}`}
- }catch(e){console.error(e)}finally{requestAnimationFrame(frame)}}
-requestAnimationFrame(frame);
+ }catch(e){console.error(e)}finally{scheduleFrame()}}
 
-return{start(){wm=false;tStart=performance.now();last=tStart;ema=.016;fr=0;active=true},warm(){wm=true;tStart=performance.now()-40000;last=performance.now();active=true;let n=0;const w=()=>{if(!wm)return;if(++n<4)requestAnimationFrame(w);else{wm=false;active=false;ema=.016;fr=0}};requestAnimationFrame(w)},stop(){active=false}};};</script>
+return{start(){wm=false;tStart=performance.now();last=tStart;ema=.016;fr=0;active=true;scheduleFrame()},warm(){wm=true;tStart=performance.now()-40000;last=performance.now();active=true;scheduleFrame();let n=0;const w=()=>{if(!wm)return;if(++n<4)requestAnimationFrame(w);else{wm=false;active=false;ema=.016;fr=0}};requestAnimationFrame(w)},stop(){active=false;if(rafId){cancelAnimationFrame(rafId);rafId=0}}};};</script>
 <script>
 (()=>{const $=id=>document.getElementById(id);
-{const r=Math.random,s=[];for(let i=0;i<90;i++)s.push(`radial-gradient(circle at ${r()*100}% ${r()*100}%,rgba(255,255,255,${.2+r()*.5}) 0,transparent ${.8+r()*1.2}px)`);$('sky').style.background=s.join(',')}
+{const r=Math.random,s=[];for(let i=0;i<35;i++)s.push(`radial-gradient(circle at ${r()*100}% ${r()*100}%,rgba(255,255,255,${.2+r()*.5}) 0,transparent ${.8+r()*1.2}px)`);$('sky').style.background=s.join(',')}
 const host=$('gift-host'),content=$('content'),hint=$('hint');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let tree=null,started=false,timer=0;
 const ensure=()=>{if(!tree){tree=window.mountTree();setTimeout(()=>tree.warm(),50)}return tree};
 const go=()=>{if(started)return;started=true;ensure().start()};
-const sizeNow=()=>Math.round(Math.min(Math.max(Math.min(innerWidth,innerHeight)*.5,200),420));
+const sizeNow=()=>Math.round(Math.min(Math.max(Math.min(innerWidth*.65,(innerHeight-150)*.65),140),400));
 const box=Gift.createGiftBox(host,content,{size:sizeNow(),grow:1.2,theme:'dark',boxColor:'#c8102e',ribbonColor:'#f5c518',label:'Open the gift',
  onOpen(){hint.classList.add('gone');greet();playMusic();ensure();clearTimeout(timer);timer=setTimeout(go,reduce?0:(Gift.TIMES.pop+.1)*1000)},
  onReveal(){hint.classList.add('gone');go()},
